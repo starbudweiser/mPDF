@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Construit mPDF.app. DEV=1 : édition de développement « mPDF DEV.app » (bundle id …dev), dans le dossier du projet, non installée.
-# Sinon : signature locale stable (_tools/sign_app.sh) et installation dans ~/Applications/Applications Personnelles.
+# Sinon : signature locale stable (DEV/_TOOLS/sign_app.sh) et installation dans ~/Applications/Applications Personnelles.
 set -euo pipefail
 cd "$(dirname "$0")"
 if [ -n "${DEV:-}" ]; then APP="mPDF DEV.app"; ID="fr.stephan.mpdf.dev"; NAME="mPDF DEV"; else APP="mPDF.app"; ID="fr.stephan.mpdf"; NAME="mPDF"; fi
@@ -14,7 +14,7 @@ cp Resources/Info.plist "$APP/Contents/Info.plist"
 for l in Resources/*.lproj; do cp -R "$l" "$APP/Contents/Resources/"; done
 /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $ID" -c "Set :CFBundleName $NAME" -c "Set :CFBundleDisplayName $NAME" "$APP/Contents/Info.plist"
 rm -rf build
-SIGN="/Volumes/SKYRIM/TOOLS/MAC/_tools/sign_app.sh"
+SIGN="/Volumes/OWC 6To/TAF/DEV/_TOOLS/sign_app.sh"
 if [ -x "$SIGN" ]; then "$SIGN" "$APP"; else codesign --force --deep -s - "$APP"; fi
 if [ -z "${DEV:-}" ] && [ -z "${NO_INSTALL:-}" ]; then
   DEST="$HOME/Applications/Applications Personnelles"; mkdir -p "$DEST"

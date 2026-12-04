@@ -15,7 +15,7 @@ git fetch -q origin main
 
 NO_INSTALL=1 NO_OPEN=1 ./build_app.sh
 rm -rf "$DIST"
-DIST="$DIST" /Volumes/SKYRIM/TOOLS/MAC/_tools/notarize_app.sh mPDF.app
+DIST="$DIST" "/Volumes/OWC 6To/TAF/DEV/_TOOLS/notarize_app.sh" mPDF.app
 ASSET="mPDF-$VERSION-macOS.zip"
 mv "$DIST/mPDF.zip" "$DIST/$ASSET"
 (cd "$DIST" && shasum -a 256 "$ASSET" > "$ASSET.sha256")

@@ -1,0 +1,15 @@
+{
+  "nom": "mPDF",
+  "lettre": 0,
+  "accent": "#c92a2a",
+  "version": "1.1.12",
+  "date": ["2 décembre 2026", "December 2, 2026"],
+  "collection": "DESKTOP MAC TOOLKIT",
+  "auteurs": "Starbudweiser & Claude Code (Anthropic)",
+  "licence": "MIT",
+  "depot": "github.com/starbudweiser/mPDF",
+  "icone": "../../assets/icon-1024.png",
+  "img": "../img",
+  "sortie": "..",
+  "documents": ["presentation", "guide"]
+}

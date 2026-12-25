@@ -592,9 +592,11 @@ final class ReaderWC: NSWindowController, NSWindowDelegate, NSTableViewDataSourc
             for a in page.annotations where a.type == "FreeText" && !(a is TextAnnotation) {
                 let n = TextAnnotation(bounds: a.bounds, forType: .freeText, withProperties: nil)
                 n.contents = a.contents; n.font = a.font; n.fontColor = a.fontColor
-                // PDFKit relit un FreeText sans couleur de fond (notre « transparent ») comme jaune par défaut.
-                var bg = a.color.usingColorSpace(.sRGB) ?? a.color
-                if bg.redComponent > 0.95, bg.greenComponent > 0.95, bg.blueComponent < 0.1 { bg = .clear }
+                // Sans couleur de fond dans le fichier (notre « transparent »), PDFKit rend nil, et un TextAnnotation neuf
+                // resterait alors sur son jaune par défaut. Le jaune pur relu vient des fichiers enregistrés ainsi.
+                let stored: NSColor? = a.color
+                var bg = stored?.usingColorSpace(.sRGB) ?? stored ?? .clear
+                if bg.alphaComponent > 0, let c = bg.usingColorSpace(.sRGB), c.redComponent > 0.95, c.greenComponent > 0.95, c.blueComponent < 0.1 { bg = .clear }
                 n.color = bg; n.alignment = a.alignment; n.border = a.border
                 n.userName = a.userName; n.shouldPrint = a.shouldPrint
                 page.removeAnnotation(a); page.addAnnotation(n)
